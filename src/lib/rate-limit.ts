@@ -30,5 +30,9 @@ export async function rateLimit(key: string, max: number, windowSeconds: number)
     RETURNING count
   `);
   const count = Number(rows.rows[0]?.count ?? 0);
+  // Ménage occasionnel : sans lui, chaque nouvelle IP ajouterait une ligne pour toujours.
+  if (Math.random() < 0.02) {
+    await db().execute(sql`DELETE FROM rate_limits WHERE window_start < now() - interval '1 day'`).catch(() => {});
+  }
   return count <= max;
 }

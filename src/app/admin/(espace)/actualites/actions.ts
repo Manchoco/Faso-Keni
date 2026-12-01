@@ -14,7 +14,8 @@ import { flatten, newsSchema, type FieldErrors } from "@/lib/validation";
 export type NewsValues = { title: string; excerpt: string; body: string; coverAlt: string; status: string; publishedAt: string };
 export type NewsFormState = { message?: string; errors?: FieldErrors; values?: NewsValues; nonce?: number };
 
-const MAX_BYTES = 5 * 1024 * 1024;
+// Vercel refuse les requêtes de plus de 4,5 Mo : on reste en dessous.
+const MAX_BYTES = 4 * 1024 * 1024;
 
 /** Type réel du fichier d'après ses premiers octets (on ne croit pas l'extension). */
 function sniff(buf: Uint8Array): { ext: string; type: string } | null {
@@ -25,7 +26,7 @@ function sniff(buf: Uint8Array): { ext: string; type: string } | null {
 }
 
 async function uploadCover(file: File): Promise<{ url?: string; error?: string }> {
-  if (file.size > MAX_BYTES) return { error: "Image trop lourde (5 Mo maximum)." };
+  if (file.size > MAX_BYTES) return { error: "Image trop lourde (4 Mo maximum)." };
   const bytes = new Uint8Array(await file.arrayBuffer());
   const kind = sniff(bytes);
   if (!kind) return { error: "Format d'image non accepté (JPEG, PNG ou WebP)." };

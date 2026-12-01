@@ -19,9 +19,11 @@ export async function login(_: FormState, form: FormData): Promise<FormState> {
   const generic = { message: "Identifiants incorrects.", email };
 
   const fp = await clientFingerprint();
+  // Par IP : 10 essais / 15 min. Par e-mail : 20, plus large, pour qu'un tiers ne puisse
+  // pas bloquer à lui seul l'accès de l'administratrice en visant son adresse.
   const [okIp, okEmail] = await Promise.all([
     rateLimit(`login-ip:${fp}`, 10, 900),
-    rateLimit(`login-email:${email}`, 5, 900),
+    rateLimit(`login-email:${email}`, 20, 900),
   ]);
   if (!okIp || !okEmail) return { message: "Trop de tentatives. Réessayez dans 15 minutes.", email };
   if (!email || !password) return generic;

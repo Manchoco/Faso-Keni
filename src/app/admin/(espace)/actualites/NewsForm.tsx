@@ -31,7 +31,7 @@ export default function NewsForm({ action, initial }: { action: (s: NewsFormStat
       </div>
       <div className="form-row">
         <div className="field">
-          <label htmlFor="cover">Image de couverture (JPEG, PNG ou WebP, 5 Mo max.)</label>
+          <label htmlFor="cover">Image de couverture (JPEG, PNG ou WebP, 4 Mo max.)</label>
           <input id="cover" name="cover" type="file" accept="image/jpeg,image/png,image/webp" className="input" />
           {initial.coverUrl && <span className="hint">Une image est déjà en place ; choisissez-en une autre pour la remplacer.</span>}
           {e.cover && <span className="err">{e.cover}</span>}
